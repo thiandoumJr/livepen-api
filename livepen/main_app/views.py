@@ -19,20 +19,22 @@ class ShotView(views.APIView):
             if (user and user.id):
                 photo = request.data.get('photo')
                 index_shot = request.data.get('index_shot')
-                session_id = request.data.get('session_id')
+                session_timestamp = request.data.get('session_timestamp')
                 date_shot = request.data.get('date_shot')
                 # converting to correct types
                 if (not (index_shot is None)):
                     index_shot = int(index_shot)
+                if (not (session_timestamp is None)):
+                    session_timestamp = int(session_timestamp)
                 if (not (date_shot is None)):
-                    date_shot = datetime.fromtimestamp(date_shot / 1000)
-                if (photo is None) or (index_shot is None) or (session_id is None) or (date_shot is None):
+                    date_shot = datetime.fromtimestamp(int(date_shot) / 1000)
+                if (photo is None) or (index_shot is None) or (session_timestamp is None) or (date_shot is None):
                     return Response('error', status=status.HTTP_400_BAD_REQUEST)
 
                 # safe saving the shot now
                 new_shot = Shot.objects.create(url_image=photo
                     , date_shot = date_shot, index_shot = index_shot
-                    , session_id = session_id , user = user)
+                    , session_timestamp = session_timestamp , user = user)
 
                 return Response('success', status = status.HTTP_201_CREATED)
 

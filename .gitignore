@@ -1,2 +1,6 @@
 
 .venv
+
+livepen/media/shots/
+
+**/__pycache__/
